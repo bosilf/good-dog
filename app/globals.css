@@ -1,26 +1,126 @@
 @import "tailwindcss";
 
-:root {
-  --background: #ffffff;
-  --foreground: #171717;
+* {
+  box-sizing: border-box;
 }
 
-@theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
+.custom-list {
+  @apply m-auto flex w-full list-none flex-col gap-4 md:flex-row;
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
+.custom-list li {
+  @apply flex items-center gap-3;
+}
+.custom-list li::before {
+  content: "";
+  background: url("../public/images/badge-check.svg") center / contain no-repeat;
+  @apply size-5 shrink-0;
+}
+
+main {
+  @apply inline-flex flex-col items-start justify-start self-stretch;
+}
+
+@keyframes button-ripple {
+  from {
+    transform: translate(-50%, -50%) scale(0);
+    opacity: 0.3;
+  }
+
+  to {
+    transform: translate(-50%, -50%) scale(1);
+    opacity: 0;
   }
 }
 
-body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+.section {
+  @apply flex w-full flex-col items-start justify-start gap-6 overflow-hidden px-6 py-10 md:px-8 md:py-15 lg:px-25;
+}
+.section-hero {
+  @apply mx-auto grid h-full w-full max-w-350 grid-cols-1 items-start justify-start gap-6 overflow-hidden px-6 pt-6 pb-10 sm:grid-cols-2 md:px-8;
+}
+
+.display {
+  @apply justify-start self-stretch font-nunito text-5xl leading-10 font-extrabold text-ink first-letter:capitalize sm:text-6xl sm:leading-12 lg:text-8xl lg:leading-24;
+}
+
+.heading {
+  @apply justify-start self-stretch font-nunito text-4xl leading-10 font-extrabold text-pretty text-ink first-letter:capitalize sm:text-5xl sm:leading-12 lg:text-7xl lg:leading-24;
+}
+.heading-light {
+  @apply justify-start self-stretch font-nunito text-4xl leading-10 font-extrabold text-pretty text-white first-letter:capitalize sm:text-5xl sm:leading-12 lg:text-7xl lg:leading-24;
+}
+
+.subheading {
+  @apply justify-start self-stretch font-nunito text-2xl leading-7 font-extrabold text-ink;
+}
+
+.body {
+  @apply justify-start self-stretch font-sans text-base leading-6 font-normal text-ink;
+}
+.body-light {
+  @apply justify-start self-stretch font-sans text-base leading-6 font-normal text-white;
+}
+
+.eyebrow {
+  @apply justify-start self-stretch font-nunito text-sm leading-5 font-semibold text-eyebrow uppercase;
+}
+.eyebrow-light {
+  @apply justify-start self-stretch font-nunito text-sm leading-10 font-semibold text-white uppercase sm:leading-12 lg:leading-24;
+}
+
+.tag {
+  @apply rounded-full bg-surface-violet px-3.5 py-2 font-sans text-xs font-semibold text-ink;
+}
+
+.button {
+  @apply inline-flex h-14 items-center justify-center gap-4 self-stretch rounded-4xl bg-accent px-6 font-sans text-base font-semibold text-white transition-all duration-200 hover:cursor-pointer hover:bg-indigo-700 sm:w-fit;
+}
+
+.button-white {
+  @apply inline-flex h-14 items-center justify-center gap-4 self-stretch rounded-4xl bg-white px-6 font-sans text-base font-semibold text-ink transition-all duration-200 hover:cursor-pointer hover:bg-indigo-50 sm:w-fit;
+}
+
+@theme inline {
+  --color-canvas: #fffdf5;
+  --color-surface-violet: #e4dcff;
+  --color-surface-yellow: #f8e77c;
+  --color-eyebrow: var(--color-accent);
+  --color-ripple: #6366f1;
+  --color-ink: #252050;
+  --color-accent: #5246e5;
+  --font-sans: var(--font-sans);
+  --font-dm-sans: var(--font-dm-sans-family), sans-serif;
+  --font-nunito: var(--font-nunito-family), sans-serif;
+  --color-ring: var(--ring);
+  --color-border: var(--border);
+  --color-foreground: var(--foreground);
+  --color-background: var(--background);
+  --radius-sm: calc(var(--radius) * 0.6);
+  --radius-md: calc(var(--radius) * 0.8);
+  --radius-lg: var(--radius);
+  --radius-xl: calc(var(--radius) * 1.4);
+  --radius-2xl: calc(var(--radius) * 1.8);
+  --radius-3xl: calc(var(--radius) * 2.2);
+  --radius-4xl: calc(var(--radius) * 2.6);
+}
+
+:root {
+  --background: oklch(1 0 0);
+  --foreground: oklch(0.145 0 0);
+  --border: oklch(0.922 0 0);
+  --ring: oklch(0.708 0 0);
+  --radius: 0.625rem;
+}
+
+@layer base {
+  * {
+    @apply border-border outline-ring/50;
+  }
+  body {
+    @apply bg-background text-foreground;
+  }
+  html {
+    @apply font-sans;
+  }
 }
