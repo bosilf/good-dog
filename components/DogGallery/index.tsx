@@ -12,17 +12,15 @@ import {
 import Link from "next/link";
 import {
   RippleButtonRipples,
-  RippleButton,
-} from "../animate-ui/primitives/buttons/ripple";
+  RippleButton } from "@animate-ui/react/primitives/buttons/ripple"
 
-export default function DogGallery() {
   type Dog = {
     url: string;
     name: string;
     quote: string;
   };
 
-  const loadDogTestimonials = useCallback(async (): Promise<Dog[]> => {
+  async function loadDogTestimonials(): Promise<Dog[]> {
     const images = await getRandomDogs();
 
     return images.map((url) => ({
@@ -30,7 +28,10 @@ export default function DogGallery() {
       name: names[Math.floor(Math.random() * names.length)],
       quote: quotes[Math.floor(Math.random() * quotes.length)],
     }));
-  }, []);
+  };
+
+export default function DogGallery() {
+
   const [isLoading, setIsLoading] = useState(false);
   const [dogs, setDogs] = useState<Dog[]>([]);
   const [error, setError] = useState("");

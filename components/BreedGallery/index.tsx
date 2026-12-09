@@ -5,7 +5,7 @@ import DogCard from "@/components/cards/DogCard";
 import {
   RippleButton,
   RippleButtonRipples,
-} from "../animate-ui/primitives/buttons/ripple";
+} from "@animate-ui/react/primitives/buttons/ripple"
 
 type BreedGalleryProps = {
   dogs: {
@@ -36,7 +36,7 @@ export default function BreedGallery({ dogs }: BreedGalleryProps) {
       {visibleCount < dogs.length && (
         <RippleButton className="button" onClick={showMore}>
           Show more
-          <RippleButtonRipples />
+          <RippleButtonRipples color="white" />
         </RippleButton>
       )}
     </section>

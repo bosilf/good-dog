@@ -1,7 +1,7 @@
 import {
   RippleButton,
   RippleButtonRipples,
-} from "@/components/animate-ui/primitives/buttons/ripple";
+} from "@animate-ui/react/primitives/buttons/ripple";
 import Link from "next/link";
 
 export type HeroProps = {
@@ -24,7 +24,7 @@ export default function HeroMessage({ title, tag, description }: HeroProps) {
       <div className="flex w-full flex-col gap-2 sm:flex-row">
         <RippleButton className="button">
           <Link href="/join">Join the pack union</Link>
-          <RippleButtonRipples />
+          <RippleButtonRipples color="white" />
         </RippleButton>
         <Link
           href="/team"

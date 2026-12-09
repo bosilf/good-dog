@@ -3,7 +3,7 @@ import Astrid from "@/public/images/astrid.png";
 import {
   RippleButton,
   RippleButtonRipples,
-} from "@/components/animate-ui/primitives/buttons/ripple";
+} from "@animate-ui/react/primitives/buttons/ripple";
 import Link from "next/link";
 
 export default function Join() {
@@ -20,7 +20,7 @@ export default function Join() {
         </p>
         <RippleButton className="button-white">
           <Link href="/join">Join your local union</Link>
-          <RippleButtonRipples />
+          <RippleButtonRipples color="white" />
         </RippleButton>
       </div>
       <div className="aspect relative m-auto aspect-square h-60">
